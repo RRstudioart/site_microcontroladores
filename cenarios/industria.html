@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplicações: Na Indústria</title>
+    <link rel="stylesheet" href="../estilos.css">
+</head>
+<body>
+    <header>
+        <h1>Microcontroladores Aplicados na Indústria</h1>
+        <a href="../index.html" style="color: #60a5fa; text-decoration: none;">← Voltar para a Home</a>
+    </header>
+    <main>
+        <article class="projeto">
+            <h2>Aplicação 1: Monitoramento de Manutenção Preditiva em Motores Elétricos</h2>
+            <p><strong>Melhor escolha:</strong> ESP32-S3</p>
+            <p><strong>Descrição:</strong> Coleta de dados de vibração (acelerômetros industriais) e temperatura de motores de alta potência em tempo real. O processador dual-core do ESP32-S3 processa algoritmos rápidos de Transformada Rápida de Fourier (FFT) locais para prever falhas de rolamento antes que a máquina pare, enviando alertas via Wi-Fi para o servidor central (Scada/MQTT).</p>
+        </article>
+
+        <article class="projeto">
+            <h2>Aplicação 2: Gateway de Conversão de Protocolo Modbus para Nuvem</h2>
+            <p><strong>Melhor escolha:</strong> ESP32-P4 ou ESP32-C6</p>
+            <p><strong>Descrição:</strong> Máquinas antigas de fábricas costumam se comunicar por cabos seriais usando o protocolo Modbus RTU. O microcontrolador atua como uma ponte (Gateway): lê fisicamente esses dados seriais através de um transceptor RS485 e os converte para pacotes digitais modernos de IoT enviando-os para plataformas de nuvem (como AWS IoT ou Azure).</p>
+        </article>
+    </main>
+</body>
+</html>

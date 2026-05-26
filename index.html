@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Microcontroladores</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header>
+        <h1>Guia Interativo de Microcontroladores</h1>
+        <p>Encontre a placa ideal para o seu projeto acadêmico, residencial ou industrial.</p>
+    </header>
+
+    <main>
+        <section class="cards-container">
+            <h2>Explore as Placas</h2>
+            <div class="grid">
+                <a href="placas/arduino-uno.html" class="card">Arduino Uno R4</a>
+                <a href="placas/esp32-s3.html" class="card">ESP32-S3 Dev Module</a>
+                <a href="placas/esp32-p4.html" class="card">ESP32-P4 (Alta Performance)</a>
+                <a href="placas/esp32-c6.html" class="card">ESP32-C6 (Wi-Fi 6 & Zigbee)</a>
+            </div>
+        </section>
+
+        <section class="cards-container grey-bg">
+            <h2>Áreas de Aplicação</h2>
+            <div class="grid">
+                <a href="cenarios/sala-de-aula.html" class="card">Sala de Aula (2 Projetos)</a>
+                <a href="cenarios/casa.html" class="card">Em Casa / Domótica (2 Projetos)</a>
+                <a href="cenarios/industria.html" class="card">Na Indústria (2 Projetos)</a>
+            </div>
+        </section>
+
+        <section id="quiz-section" class="quiz-container">
+            <h2>🤖 Assistente de Projetos</h2>
+            <p>Responda às perguntas abaixo para sabermos qual placa se encaixa melhor nos seus requisitos.</p>
+            
+            <form id="quiz-form">
+                <div class="pergunta">
+                    <p>1. Seu projeto precisa de conexão sem fio (Wi-Fi / Bluetooth)?</p>
+                    <label><input type="radio" name="p1" value="esp" required> Sim, é fundamental.</label><br>
+                    <label><input type="radio" name="p1" value="arduino"> Não, pode ser offline ou via cabo.</label>
+                </div>
+
+                <div class="pergunta">
+                    <p>2. Qual o nível de processamento ou uso de telas/gráficos complexos?</p>
+                    <label><input type="radio" name="p2" value="esp32p4"> Muito alto (Preciso de IA, processamento de imagem ou telas complexas).</label><br>
+                    <label><input type="radio" name="p2" value="esp32s3"> Médio/Alto (Processamento de áudio, câmera simples ou aprendizado de máquina leve).</label><br>
+                    <label><input type="radio" name="p2" value="comum"> Baixo/Normal (Apenas leitura de sensores e acionamento de relés).</label>
+                </div>
+
+                <div class="pergunta">
+                    <p>3. Qual o nível de experiência da equipe com programação e eletrônica?</p>
+                    <label><input type="radio" name="p3" value="arduino"> Iniciante puro (Primeiro contato com códigos).</label><br>
+                    <label><input type="radio" name="p3" value="esp"> Intermediário / Avançado.</label>
+                </div>
+
+                <div class="pergunta">
+                    <p>4. O projeto operará com baterias e precisa de protocolos de ultra-baixo consumo como Zigbee ou Thread?</p>
+                    <label><input type="radio" name="p4" value="esp32c6"> Sim, o consumo de energia e novos protocolos são críticos.</label><br>
+                    <label><input type="radio" name="p4" value="comum"> Não, alimentação padrão via USB/Fonte serve.</label>
+                </div>
+
+                <div class="pergunta">
+                    <p>5. Qual a tensão de operação dos sensores que você pretende usar majoritariamente?</p>
+                    <label><input type="radio" name="p5" value="arduino"> 5V (Mais comuns em kits escolares).</label><br>
+                    <label><input type="radio" name="p5" value="esp"> 3.3V (Sensores modernos e industriais).</label>
+                </div>
+
+                <button type="button" onclick="calcularResultado()">Descobrir Melhor Placa</button>
+            </form>
+
+            <div id="resultado-quiz" class="hidden">
+                <h3>Placa Recomendada:</h3>
+                <p id="texto-resultado"></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Guia de Microcontroladores Educacional</p>
+    </footer>
+
+    <script src="script-quiz.js"></script>
+</body>
+</html>
