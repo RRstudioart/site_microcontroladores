@@ -56,3 +56,32 @@ function calcularResultado() {
     divResultado.classList.remove('hidden');
     divResultado.scrollIntoView({ behavior: 'smooth' });
 }
+
+// ==========================================================================
+// CONTROLE DE ALTERNÂNCIA DE TEMA (CLARO / ESCURO)
+// ==========================================================================
+
+const botaoTema = document.getElementById('botao-tema');
+
+// Verifica se há uma preferência de tema salva antes de renderizar a página
+if (localStorage.getItem('tema') === 'dark') {
+    document.body.classList.add('dark-mode');
+    if (botaoTema) botaoTema.innerText = '☀️ Modo Claro';
+}
+
+// Adiciona o evento de clique ao botão de alternar tema
+if (botaoTema) {
+    botaoTema.addEventListener('click', () => {
+        // Alterna a classe dark-mode no body
+        document.body.classList.toggle('dark-mode');
+        
+        // Verifica o estado atual para atualizar o texto do botão e salvar no navegador
+        if (document.body.classList.contains('dark-mode')) {
+            botaoTema.innerText = '☀️ Modo Claro';
+            localStorage.setItem('tema', 'dark');
+        } else {
+            botaoTema.innerText = '🌙 Modo Escuro';
+            localStorage.setItem('tema', 'light');
+        }
+    });
+}

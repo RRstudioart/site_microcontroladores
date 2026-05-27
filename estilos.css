@@ -1,17 +1,49 @@
+/* ==========================================================================
+   CONFIGURAÇÃO DE TEMAS (VARIÁVEIS)
+   ========================================================================== */
+
+/* Padrão: Tema Claro */
+:root {
+    --bg-principal: #f4f7f6;
+    --bg-card: #ffffff;
+    --bg-header: #1f2937;
+    --texto-principal: #333333;
+    --texto-card: #1f2937;
+    --borda-card: #3b82f6;
+    --borda-pergunta: #e5e7eb;
+}
+
+/* Modificador: Tema Escuro (Ativado via JavaScript no body) */
+body.dark-mode {
+    --bg-principal: #111827;
+    --bg-card: #1f2937;
+    --bg-header: #030712;
+    --texto-principal: #f9fafb;
+    --texto-card: #f9fafb;
+    --borda-card: #60a5fa;
+    --borda-pergunta: #374151;
+}
+
+/* ==========================================================================
+   ESTILOS GERAIS E ELEMENTOS
+   ========================================================================== */
+
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
     margin: 0;
     padding: 0;
-    background-color: #f4f7f6;
-    color: #333;
+    background-color: var(--bg-principal);
+    color: var(--texto-principal);
+    transition: background-color 0.3s, color 0.3s; /* Transição suave ao mudar o tema */
 }
 
 header {
-    background: #1f2937;
+    background: var(--bg-header);
     color: #fff;
     padding: 2rem;
     text-align: center;
+    transition: background-color 0.3s;
 }
 
 main {
@@ -28,16 +60,16 @@ main {
 }
 
 .card {
-    background: white;
+    background: var(--bg-card);
     padding: 20px;
     border-radius: 8px;
     text-decoration: none;
-    color: #1f2937;
+    color: var(--texto-card);
     font-weight: bold;
     box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-    transition: transform 0.2s, box-shadow 0.2s;
     text-align: center;
-    border-left: 5px solid #3b82f6;
+    border-left: 5px solid var(--borda-card);
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.3s, color 0.3s, border-color 0.3s;
 }
 
 .card:hover {
@@ -46,17 +78,27 @@ main {
 }
 
 .quiz-container, .projeto {
-    background: white;
+    background: var(--bg-card);
+    color: var(--texto-card);
     padding: 30px;
     border-radius: 8px;
     margin-top: 2rem;
     box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: background-color 0.3s, color 0.3s;
 }
 
 .pergunta {
     margin-bottom: 20px;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--borda-pergunta);
     padding-bottom: 15px;
+    transition: border-color 0.3s;
+}
+
+/* Força os inputs de rádio a manterem boa distância dos textos nos dois temas */
+.pergunta label {
+    cursor: pointer;
+    display: inline-block;
+    margin: 5px 0;
 }
 
 button {
@@ -68,6 +110,7 @@ button {
     border-radius: 5px;
     cursor: pointer;
     font-weight: bold;
+    transition: background-color 0.2s;
 }
 
 button:hover {
@@ -80,6 +123,7 @@ button:hover {
     background: #d1fae5;
     border-left: 6px solid #10b981;
     border-radius: 4px;
+    color: #065f46; /* Mantém o texto legível na caixa verde de resultado */
 }
 
 .hidden {
